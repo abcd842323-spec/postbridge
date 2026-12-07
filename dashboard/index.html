@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post Bridge — Cross-Posting Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Post Bridge</h1>
+  <p class="tagline">Write once. Post everywhere.</p>
+  <p id="status-line" class="status">Checking backend…</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>New post</h2>
+    <form id="composer">
+      <label for="text">Post text</label>
+      <textarea id="text" rows="4" maxlength="5000" placeholder="Write your post…" required></textarea>
+      <div class="char-count"><span id="char-count">0</span> / 5000</div>
+
+      <div class="row">
+        <div class="field">
+          <label for="imageUrl">Image URL (optional)</label>
+          <input type="url" id="imageUrl" placeholder="https://…/image.jpg">
+        </div>
+        <div class="field">
+          <label for="videoUrl">Video URL (optional)</label>
+          <input type="url" id="videoUrl" placeholder="https://…/video.mp4">
+        </div>
+      </div>
+      <p class="hint">Instagram needs an image or video URL — text-only posts cannot go to Instagram.</p>
+
+      <fieldset>
+        <legend>Platforms</legend>
+        <label class="check"><input type="checkbox" class="platform" value="facebook" checked> Facebook Page</label>
+        <label class="check"><input type="checkbox" class="platform" value="instagram" checked> Instagram</label>
+        <label class="check"><input type="checkbox" class="platform" value="threads" checked> Threads</label>
+      </fieldset>
+
+      <details>
+        <summary>Per-platform caption (optional)</summary>
+        <label for="cap-facebook">Facebook caption</label>
+        <textarea id="cap-facebook" rows="2" placeholder="Leave blank to use the post text"></textarea>
+        <label for="cap-instagram">Instagram caption</label>
+        <textarea id="cap-instagram" rows="2" placeholder="Leave blank to use the post text"></textarea>
+        <label for="cap-threads">Threads caption</label>
+        <textarea id="cap-threads" rows="2" placeholder="Leave blank to use the post text"></textarea>
+      </details>
+
+      <div class="row">
+        <div class="field">
+          <label for="scheduledAt">Schedule for (optional)</label>
+          <input type="datetime-local" id="scheduledAt">
+        </div>
+        <div class="field">
+          <label for="backendUrl">Backend URL</label>
+          <input type="url" id="backendUrl" placeholder="https://postbridge-mvp.onrender.com">
+        </div>
+      </div>
+      <p class="hint">Leave the schedule empty to publish at the next check (every 10 minutes). The backend URL is saved in this browser only.</p>
+
+      <button type="submit" id="queue-btn">Add to queue</button>
+      <p id="form-msg" class="msg"></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Queue <button id="refresh-btn" type="button">Refresh</button></h2>
+    <div id="queue-list"><p class="muted">Loading queue…</p></div>
+  </section>
+</main>
+
+<footer>
+  <p>Post Bridge MVP — By Mahesh Kumar</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

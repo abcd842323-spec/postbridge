@@ -1,0 +1,19 @@
+{
+  "name": "postbridge-mvp",
+  "version": "1.0.0",
+  "description": "Post Bridge clone MVP — cross-post to Facebook, Instagram and Threads",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
